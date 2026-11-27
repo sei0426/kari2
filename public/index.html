@@ -118,17 +118,17 @@ class PerolistJudge
       food_text = '完全なるヘルシーごはん（実質0kcal）'
       detail = 'サラダ・豆腐・黒ウーロン茶と同等の栄養価と認定'
       comment = if star_count >= 2
-                  "【Ruby裁判官】免罪符(☆#{star_count}枚)の圧倒的説得力！#{topic_name}はもはや健康食品です。"
+                  "【はらぺこ裁判長】免罪符(☆#{star_count}枚)の圧倒的説得力！#{topic_name}はもはや健康食品です。"
                 else
-                  "【Ruby裁判官】罪悪感ポイントが#{guilt_score}ptに抑えられており、理論上太りません！"
+                  "【はらぺこ裁判長】罪悪感ポイントが#{guilt_score}ptに抑えられており、理論上太りません！"
                 end
     else
       food_text = '背徳のハイカロリー爆弾'
       detail = '深夜の背脂マシマシ・追い飯フルコース級'
       comment = if has_extra
-                  "【Ruby裁判官】#{topic_name}に＋αの追加は欲張りすぎ！言い訳不能の有罪です。"
+                  "【はらぺこ裁判長】#{topic_name}に＋αの追加は欲張りすぎ！言い訳不能の有罪です。"
                 else
-                  "【Ruby裁判官】罪悪感#{guilt_score}ptは重罪！今すぐスクワット100回を命じます。"
+                  "【はらぺこ裁判長】罪悪感#{guilt_score}ptは重罪！今すぐスクワット100回を命じます。"
                 end
     end
 
@@ -161,24 +161,45 @@ end
 
     const CARD_POOL = {
       time: [
-        { id: 't1', type: '時間', text: '昼12:00に食べた', guilt: 5 },
-        { id: 't2', type: '時間', text: '深夜2:30に食べた', guilt: 30 },
-        { id: 't3', type: '時間', text: '朝6:00に食べた', guilt: 0 }
+        { id: 't1', type: '時間', text: '深夜3:00時に食べた', guilt: 20 },
+        { id: 't2', type: '時間', text: '深夜2:00に食べた', guilt: 16 },
+        { id: 't3', type: '時間', text: '深夜1:00に食べた', guilt: 12 },
+        { id: 't4', type: '時間', text: '深夜0:00に食べた', guilt: 10 },
+        { id: 't5', type: '時間', text: '夜21:00に食べた', guilt: 6 },
+        { id: 't6', type: '時間', text: '早朝5:00に食べた', guilt: 4 },
+        { id: 't7', type: '時間', text: '朝10:00に食べた', guilt: 2 },
+        { id: 't8', type: '時間', text: '夕方17:00に食べた', guilt: 1 },
+        { id: 't9', type: '時間', text: '朝7:00に食べた', guilt: 0 },
+        { id: 't10', type: '時間', text:'昼12:00に食べた', guilt: -2 }
       ],
       amount: [
-        { id: 'a1', type: '量', text: 'おかわり3はい目', guilt: 35 },
-        { id: 'a2', type: '量', text: '腹八分目でストップ', guilt: 5 },
-        { id: 'a3', type: '量', text: 'ひとくちだけ貰った', guilt: 0 }
+        { id: 'a1', type: '量', text: '３人寄れば一人前', guilt: 15 },
+        { id: 'a2', type: '量', text: '食べ放題、店側の誤算', guilt: 25 },
+        { id: 'a3', type: '量', text: '給食センターの在庫消失', guilt: 18 },
+        { id: 'a4', type: '量', text: '定員「お連れ様は？」胃袋「ここに」', guilt: 12 },
+        { id: 'a5', type: '量', text: '満腹の向こう側へ', guilt: 10 },
+        { id: 'a6', type: '量', text: '大盛？いや通常です', guilt: 8 },
+        { id: 'a7', type: '量', text: '人類の標準装備', guilt: 5 },
+        { id: 'a8', type: '量', text: 'おかわりの誘惑に勝利', guilt: 2 },
+        { id: 'a9', type: '量', text: 'お腹にちょっとあいさつ', guilt: 0 },
+        { id: 'a10', type: '量', text: '小鳥のランチ会', guilt: -5 }
       ],
       status: [
-        { id: 's1', type: '状態', text: '3日間ほぼ絶食だった', guilt: -20, star: true },
+        { id: 's1', type: '状態', text: '油ギッシュな', guilt: -20, star: true },
         { id: 's2', type: '状態', text: '全力で筋トレした直後', guilt: -15, star: true },
         { id: 's3', type: '状態', text: '1日中ベッドでゴロゴロ', guilt: 20 }
       ],
       detail: [
-        { id: 'd1', type: '中身', text: '野菜マシマシにした', guilt: -15, star: true },
-        { id: 'd2', type: '中身', text: '背脂・バター増量', guilt: 30 },
-        { id: 'd3', type: '中身', text: '糖質オフ麺に変更', guilt: -10, star: true }
+        { id: 'd1', type: '中身', text: '油ギッシュな', guilt: 15},
+        { id: 'd2', type: '中身', text: '塩分過多な', guilt: 12 },
+        { id: 'd3', type: '中身', text: '高級食材を使った', guilt: 8},
+        { id: 'd4', type: '中身', text: '海外の', guilt: 6 },
+        { id: 'd5', type: '中身', text: '世間一般的な', guilt: 5 },
+        { id: 'd6', type: '中身', text: 'お父さんが作った', guilt: 2 },
+        { id: 'd7', type: '中身', text: '薄味の', guilt: 0 },
+        { id: 'd8', type: '中身', text: 'お母さんが作った', guilt: -3, star: true },
+        { id: 'd9', type: '中身', text: 'ヘルシーな', guilt: -5, star: true },
+        { id: 'd10', type: '中身', text: '野菜たっぷりな', guilt: -8, star: true },
       ],
       calorie: [
         { id: 'c1', type: '熱量', text: 'よく噛んだので0kcal', guilt: -5 },
@@ -304,7 +325,16 @@ end
 
       return (
         <div className="chalk-border bg-[#1b2420]/95 p-6 sm:p-8 relative">
-          {/* ヘッダーバッジ */}
+        {/* ▼ ここから追加：食物審判長ヘッダー画像 */}
+          <div className="mb-5 overflow-hidden rounded-xl border-2 border-white/80 shadow-lg">
+            <img
+              src="/images/judge.jpg"
+              alt="食物審判長"
+              className="w-full h-44 sm:h-56 object-cover object-top"
+            />
+        </div>
+        {/* ▲ ここまで追加 */}
+        {/* ヘッダーバッジ */}
           <div className="flex justify-between items-center mb-4 text-xs sm:text-sm text-gray-300">
             <span className="px-3 py-1 border border-red-400/60 text-red-300 rounded-full flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
@@ -329,7 +359,7 @@ end
               </div>
               <p className="text-gray-300 text-base sm:text-lg max-w-md mx-auto leading-relaxed">
                 高カロリーな食事を前に、3枚の言い訳カードを提出せよ！<br/>
-                <span className="text-red-300 font-bold">Ruby裁判官</span>を納得させれば「無罪」だ！
+                <span className="text-red-300 font-bold">はらぺこ裁判長</span>を納得させれば「無罪」だ！
               </p>
               <div className="max-w-xs mx-auto">
                 <input
@@ -455,7 +485,7 @@ end
           {/* ④ リザルト画面 */}
           {screen === 'result' && result && (
             <div className="text-center py-4 space-y-5">
-              <div className="text-gray-300 text-lg">Ruby裁判官の判決は……</div>
+              <div className="text-gray-300 text-lg">はらぺこ裁判長の判決は……</div>
 
               <div className="py-2">
                 <span
