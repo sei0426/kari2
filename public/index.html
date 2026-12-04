@@ -98,7 +98,7 @@ class PerolistJudge
     end
 
     # コースごとの厳しさ補正（むずかしいは罪悪感+15）
-    guilt_score += 15 if course == 'hard'
+    guilt_score += 20 if course == 'hard'
 
     # 判定ロジック：罪悪感30以下 または 免罪符(☆)2個以上で無罪
     is_innocent = (guilt_score <= 30) || (star_count >= 2)
@@ -169,7 +169,7 @@ end
         { id: 't6', type: '時間', text: '早朝5:00に食べた', guilt: 4 },
         { id: 't7', type: '時間', text: '朝10:00に食べた', guilt: 2 },
         { id: 't8', type: '時間', text: '夕方17:00に食べた', guilt: 1 },
-        { id: 't9', type: '時間', text: '朝7:00に食べた', guilt: 0 },
+        { id: 't9', type: '時間', text: '朝7:00に食べた', guilt: 0, star: true  },
         { id: 't10', type: '時間', text:'昼12:00に食べた', guilt: -2 }
       ],
       amount: [
@@ -182,12 +182,19 @@ end
         { id: 'a7', type: '量', text: '人類の標準装備', guilt: 5 },
         { id: 'a8', type: '量', text: 'おかわりの誘惑に勝利', guilt: 2 },
         { id: 'a9', type: '量', text: 'お腹にちょっとあいさつ', guilt: 0 },
-        { id: 'a10', type: '量', text: '小鳥のランチ会', guilt: -5 }
+        { id: 'a10', type: '量', text: '小鳥のランチ会', guilt: -5, star: true }
       ],
       status: [
-        { id: 's1', type: '状態', text: '油ギッシュな', guilt: -20, star: true },
-        { id: 's2', type: '状態', text: '全力で筋トレした直後', guilt: -15, star: true },
-        { id: 's3', type: '状態', text: '1日中ベッドでゴロゴロ', guilt: 20 }
+        { id: 's1', type: '状態', text: '三日断食', guilt: -15,},
+        { id: 's2', type: '状態', text: '筋トレ後の限界空腹', guilt: -5},
+        { id: 's3', type: '状態', text: 'バイト終わり', guilt: 3 },
+        { id: 's4', type: '状態', text: 'チートデイ当日', guilt: 10,},
+        { id: 's5', type: '状態', text: '風邪が治った翌日', guilt: -3,},
+        { id: 's6', type: '状態', text: '失恋した日', guilt: -5, star: true },
+        { id: 's7', type: '状態', text: '一週間お金がなくて白米だけだった日', guilt: 8,},
+        { id: 's8', type: '状態', text: 'もう一口も食べれない状態', guilt: 99,},
+        { id: 's9', type: '状態', text: 'なんでもおいしく感じる状態', guilt: 0,},
+        { id: 's10', type: '状態', text: '食欲に理性が敗北中', guilt: 15,}
       ],
       detail: [
         { id: 'd1', type: '中身', text: '油ギッシュな', guilt: 15},
@@ -198,20 +205,26 @@ end
         { id: 'd6', type: '中身', text: 'お父さんが作った', guilt: 2 },
         { id: 'd7', type: '中身', text: '薄味の', guilt: 0 },
         { id: 'd8', type: '中身', text: 'お母さんが作った', guilt: -3, star: true },
-        { id: 'd9', type: '中身', text: 'ヘルシーな', guilt: -5, star: true },
-        { id: 'd10', type: '中身', text: '野菜たっぷりな', guilt: -8, star: true },
+        { id: 'd9', type: '中身', text: 'ヘルシーな', guilt: -5},
+        { id: 'd10', type: '中身', text: '野菜たっぷりな', guilt: -8}
       ],
       calorie: [
         { id: 'c1', type: '熱量', text: 'よく噛んだので0kcal', guilt: -5 },
         { id: 'c2', type: '熱量', text: '850kcalくらい', guilt: 20 },
-        { id: 'c3', type: '熱量', text: '1800kcalオーバー', guilt: 40 }
+        { id: 'c3', type: '熱量', text: '1800kcalオーバー', guilt: 40 },
+        { id: 'c4', type: '熱量', text: '美味しすぎてカロリーが相殺された', guilt: -8, star: true },
+        { id: 'c5', type: '熱量', text: '細かく分けて食べたので実質0kcal', guilt: -3},
+        { id: 'c6', type: '熱量', text: '見なかったことにした推定300kcal', guilt: 2 },
+        { id: 'c7', type: '熱量', text: 'ギリギリ世間が許す600kcal', guilt: 8 },
+        { id: 'c8', type: '熱量', text: '明日の自分にカロリーをツケ払い', guilt: 15 },
+        { id: 'c9', type: '熱量', text: '1日分の摂取目安をひと皿で突破', guilt: 28 },
+        { id: 'c10', type: '熱量', text: 'カロリー表示が測定不能エラー', guilt: 35 }
       ],
       extra: [
         { id: 'e1', type: '+α', text: '〆にプリンも追加', guilt: 25, isExtra: true },
         { id: 'e2', type: '+α', text: '特保の黒ウーロン茶併用', guilt: -15, star: true },
         { id: 'e3', type: '+α', text: '半ライスをサービス追加', guilt: 15, isExtra: true }
-      ]
-    };
+    ],};
 
     // 手描き風イラストコンポーネント
     const TopicIllustration = ({ type }) => {
